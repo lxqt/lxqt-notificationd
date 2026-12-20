@@ -29,8 +29,8 @@
 #include <QUrl>
 #include <QFile>
 #include <QDir>
-#include <QSettings>
-#include <QStandardPaths>
+#include <XdgDesktopFile>
+#include <XdgDirs>
 #include <QDateTime>
 #include <QtDBus/QDBusArgument>
 #include <QDebug>
@@ -136,21 +136,24 @@ void Notification::setValues(const QString &application,
     }
     if (m_pixmap.isNull() && !application.isEmpty())
     {
-        const QStringList appDirs = QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation);
-        for (const QString &dirPath : appDirs)
+        QStringList dataDirs = XdgDirs::dataDirs();
+        dataDirs.prepend(XdgDirs::dataHome());
+        for (const QString &dataDir : std::as_const(dataDirs))
         {
-            QDir dir(dirPath);
+            QDir dir(dataDir + u"/applications"_s);
+            if (!dir.exists())
+                continue;
             const QStringList desktopFiles = dir.entryList({u"*.desktop"_s}, QDir::Files);
             for (const QString &fileName : desktopFiles)
             {
-                QSettings desktop(dir.filePath(fileName), QSettings::IniFormat);
-                desktop.beginGroup(u"Desktop Entry"_s);
-                if (desktop.value(u"Name"_s).toString().compare(application, Qt::CaseInsensitive) == 0)
+                XdgDesktopFile df;
+                if (df.load(dir.filePath(fileName))
+                    && (df.name().compare(application, Qt::CaseInsensitive) == 0
+                        || df.value(u"Name"_s).toString().compare(application, Qt::CaseInsensitive) == 0))
                 {
-                    const QString desktopIcon = desktop.value(u"Icon"_s).toString();
-                    if (!desktopIcon.isEmpty())
+                    if (!df.icon().isNull())
                     {
-                        m_pixmap = getPixmapFromString(desktopIcon);
+                        m_pixmap = df.icon().pixmap(ICONSIZE);
                     }
                     break;
                 }
