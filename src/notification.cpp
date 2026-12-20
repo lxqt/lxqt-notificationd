@@ -28,6 +28,9 @@
 #include <QPainter>
 #include <QUrl>
 #include <QFile>
+#include <QDir>
+#include <QSettings>
+#include <QStandardPaths>
 #include <QDateTime>
 #include <QtDBus/QDBusArgument>
 #include <QDebug>
@@ -97,29 +100,64 @@ void Notification::setValues(const QString &application,
     //  - app_icon parameter
     //  - for compatibility reason, "icon_data", "image_data" and "image_path"
 
+    m_pixmap = QPixmap();
+
     if (!hints["image-data"_L1].isNull())
     {
         m_pixmap = getPixmapFromHint(hints["image-data"_L1]);
     }
-    else if (!hints["image_data"_L1].isNull())
+    if (m_pixmap.isNull() && !hints["image_data"_L1].isNull())
     {
         m_pixmap = getPixmapFromHint(hints["image_data"_L1]);
     }
-    else if (!hints["image-path"_L1].isNull())
+    if (m_pixmap.isNull() && !hints["image-path"_L1].isNull())
     {
         m_pixmap = getPixmapFromString(hints["image-path"_L1].toString());
     }
-    else if (!hints["image_path"_L1].isNull())
+    if (m_pixmap.isNull() && !hints["image_path"_L1].isNull())
     {
         m_pixmap = getPixmapFromString(hints["image_path"_L1].toString());
     }
-    else if (!icon.isEmpty())
+    if (m_pixmap.isNull() && !icon.isEmpty())
     {
         m_pixmap = getPixmapFromString(icon);
     }
-    else if (!hints["icon_data"_L1].isNull())
+    if (m_pixmap.isNull() && !hints["icon_data"_L1].isNull())
     {
        m_pixmap = getPixmapFromHint(hints["icon_data"_L1]);
+    }
+    if (m_pixmap.isNull() && !hints["desktop-entry"_L1].isNull())
+    {
+        m_pixmap = getPixmapFromString(hints["desktop-entry"_L1].toString());
+    }
+    if (m_pixmap.isNull() && !application.isEmpty())
+    {
+        m_pixmap = getPixmapFromString(application.toLower());
+    }
+    if (m_pixmap.isNull() && !application.isEmpty())
+    {
+        const QStringList appDirs = QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation);
+        for (const QString &dirPath : appDirs)
+        {
+            QDir dir(dirPath);
+            const QStringList desktopFiles = dir.entryList({u"*.desktop"_s}, QDir::Files);
+            for (const QString &fileName : desktopFiles)
+            {
+                QSettings desktop(dir.filePath(fileName), QSettings::IniFormat);
+                desktop.beginGroup(u"Desktop Entry"_s);
+                if (desktop.value(u"Name"_s).toString().compare(application, Qt::CaseInsensitive) == 0)
+                {
+                    const QString desktopIcon = desktop.value(u"Icon"_s).toString();
+                    if (!desktopIcon.isEmpty())
+                    {
+                        m_pixmap = getPixmapFromString(desktopIcon);
+                    }
+                    break;
+                }
+            }
+            if (!m_pixmap.isNull())
+                break;
+        }
     }
     // issue #325: Do not display icon if it's not found...
     if (m_pixmap.isNull())
@@ -273,19 +311,24 @@ QPixmap Notification::getPixmapFromHint(const QVariant &argument) const
     arg >> data;
     arg.endStructure();
 
+    if (width <= 0 || height <= 0 || data.isEmpty())
+        return QPixmap();
+
     bool rgb = !hasAlpha && channels == 3 && bitsPerSample == 8;
-    QImage::Format imageFormat = rgb ? QImage::Format_RGB888 : QImage::Format_ARGB32;
+    QImage::Format imageFormat = rgb ? QImage::Format_RGB888 : QImage::Format_RGBA8888;
 
-    QImage img = QImage((uchar*)data.constData(), width, height, imageFormat);
-
-    if (!rgb)
-        img = img.rgbSwapped();
+    QImage img((const uchar*)data.constData(), width, height, rowstride, imageFormat);
 
     return QPixmap::fromImage(img);
 }
 
 QPixmap Notification::getPixmapFromString(const QString &str) const
 {
+    if (QFile::exists(str))
+    {
+        return QPixmap(str);
+    }
+
     QUrl url(str);
     if (url.isValid() && QFile::exists(url.toLocalFile()))
     {
