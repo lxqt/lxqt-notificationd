@@ -48,7 +48,9 @@ void PushButtonTextStyle::drawItemText(QPainter* painter, const QRect& rect, int
     else
         txt = text;
     txt = QFontMetrics(painter->font()).elidedText(txt, Qt::ElideRight, rect.width());
-    QProxyStyle::drawItemText(painter, rect, (flags & ~Qt::AlignHCenter) | Qt::AlignLeft, pal, enabled, txt, textRole);
+    if (!(flags & Qt::AlignVertical_Mask)) // usually doesn't happen, but who knows?
+        flags |= Qt::AlignVCenter;
+    QProxyStyle::drawItemText(painter, rect, flags, pal, enabled, txt, textRole);
 }
 
 NotificationActionsWidget::NotificationActionsWidget(const QStringList& actions, QWidget *parent)
