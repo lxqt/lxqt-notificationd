@@ -8,11 +8,6 @@ project(lxqt-notificationd)
 
 include(GNUInstallDirs)
 
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTOUIC ON)
-set(CMAKE_INCLUDE_CURRENT_DIR ON)
-set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-
 option(UPDATE_TRANSLATIONS "Update source translation translations/*.ts files" OFF)
 option(LXQT_NOTIFICATION_BUILD_TESTS "Build LXQt Notification tests" OFF)
 
@@ -21,11 +16,11 @@ set(LXQT_MINIMUM_VERSION "2.5.0")
 set(QT_MINIMUM_VERSION "6.10.0")
 set(SHELLQT_MINIMUM_VERSION "6.6.0")
 
+find_package(lxqt ${LXQT_MINIMUM_VERSION} REQUIRED)
 find_package(Qt6DBus ${QT_MINIMUM_VERSION} REQUIRED)
 find_package(Qt6LinguistTools ${QT_MINIMUM_VERSION} REQUIRED)
 find_package(Qt6Widgets ${QT_MINIMUM_VERSION} REQUIRED)
 find_package(KF6WindowSystem ${KF6_MINIMUM_VERSION} REQUIRED)
-find_package(lxqt ${LXQT_MINIMUM_VERSION} REQUIRED)
 find_package(LayerShellQt ${SHELLQT_MINIMUM_VERSION} REQUIRED)
 message(STATUS "Building with Qt${Qt6Core_VERSION}")
 
@@ -36,9 +31,6 @@ set(LXQT_NOTIFICATIOND_VERSION ${LXQT_MAJOR_VERSION}.${LXQT_MINOR_VERSION}.${LXQ
 add_definitions(
     "-DLXQT_NOTIFICATIOND_VERSION=\"${LXQT_NOTIFICATIOND_VERSION}\""
 )
-
-include(LXQtPreventInSourceBuilds)
-include(LXQtCompilerSettings NO_POLICY_SCOPE)
 
 # Translations **********************************
 include(LXQtTranslate)
