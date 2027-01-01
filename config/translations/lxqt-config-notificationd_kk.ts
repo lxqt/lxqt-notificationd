@@ -7,12 +7,12 @@
         <location filename="../advancedsettings.ui" line="85"/>
         <location filename="../advancedsettings.ui" line="95"/>
         <source>Use the top of the notification as shown.</source>
-        <translation>Көрсетілгендей хабарламаның жоғарғы жағын қолданыңыз.</translation>
+        <translation>Көрсетілгендей, хабарландырудың жоғарғы жиегін пайдаланыңыз.</translation>
     </message>
     <message>
         <location filename="../advancedsettings.ui" line="88"/>
         <source>Ignore these notifications:</source>
-        <translation>Мына хабарламаларды елемеу:</translation>
+        <translation>Мына хабарландыруларды елемеу:</translation>
     </message>
     <message>
         <location filename="../advancedsettings.ui" line="17"/>
@@ -22,7 +22,7 @@
     <message>
         <location filename="../advancedsettings.ui" line="29"/>
         <source>Some notifications set their own on-screen duration.</source>
-        <translation>Кейбір хабарламалар экрандағы өз ұзақтығын орнатады.</translation>
+        <translation>Кейбір хабарландырулар көрсетілу ұзақтығын өздері белгілейді.</translation>
     </message>
     <message>
         <location filename="../advancedsettings.ui" line="41"/>
@@ -32,7 +32,7 @@
     <message>
         <location filename="../advancedsettings.ui" line="48"/>
         <source> sec</source>
-        <translation> сек</translation>
+        <translation> с</translation>
     </message>
     <message>
         <location filename="../advancedsettings.ui" line="129"/>
@@ -42,32 +42,32 @@
     <message>
         <location filename="../advancedsettings.ui" line="135"/>
         <source>When unchecked the notification will always show on primary screen</source>
-        <translation>Белгіленбеген кезде хабарлама әрқашан негізгі экранда көрсетіледі</translation>
+        <translation>Бұл баптау сөндірулі болса, хабарландыру әрқашан негізгі экранда көрсетіледі</translation>
     </message>
     <message>
         <location filename="../advancedsettings.ui" line="138"/>
         <source>Show notifications on screen with the mouse</source>
-        <translation>Хабарламаларды тышқан бар экранда көрсету</translation>
+        <translation>Хабарландыруларды курсор тұрған экранда көрсету</translation>
     </message>
     <message>
         <location filename="../advancedsettings.ui" line="113"/>
         <source>Do Not Disturb</source>
-        <translation>Мені мазаламаңыз</translation>
+        <translation>Мазаламау</translation>
     </message>
     <message>
         <location filename="../advancedsettings.ui" line="119"/>
         <source>Only save notifications</source>
-        <translation>Тек хабарламаларды сақтау</translation>
+        <translation>Хабарландыруларды тек сақтау</translation>
     </message>
     <message>
         <location filename="../advancedsettings.ui" line="63"/>
         <source>Unattended Notifications</source>
-        <translation>Қаралмаған хабарламалар</translation>
+        <translation>Қаралмаған хабарландырулар</translation>
     </message>
     <message>
         <location filename="../advancedsettings.ui" line="71"/>
         <source>How many to save:</source>
-        <translation>Нешеуін сақтау керек:</translation>
+        <translation>Сақталатын хабарландыру саны:</translation>
     </message>
 </context>
 <context>
@@ -107,21 +107,21 @@
         <location filename="../basicsettings.cpp" line="65"/>
         <source>&lt;b&gt;Warning:&lt;/b&gt; notifications daemon is slow to respond.
 Keep trying to connect…</source>
-        <translation>&lt;b&gt;Ескерту:&lt;/b&gt; хабарламалар қызметі баяу жауап беруде.
-Байланысу әрекетін жалғастыру…</translation>
+        <translation>&lt;b&gt;Ескерту:&lt;/b&gt; хабарландыру қызметі баяу жауап беруде.
+Қосылу әрекеті жалғасуда…</translation>
     </message>
     <message>
         <location filename="../basicsettings.cpp" line="74"/>
         <source>&lt;b&gt;Warning:&lt;/b&gt; No notifications daemon is running.
 A fallback will be used.</source>
-        <translation>&lt;b&gt;Ескерту:&lt;/b&gt; Хабарламалар қызметі іске қосылып тұрған жоқ.
-Сақтық нұсқа қолданылады.</translation>
+        <translation>&lt;b&gt;Ескерту:&lt;/b&gt; Хабарландыру қызметі іске қосылмаған.
+Қосалқы қызмет қолданылады.</translation>
     </message>
     <message>
         <location filename="../basicsettings.cpp" line="77"/>
         <source>&lt;b&gt;Warning:&lt;/b&gt; A third-party notifications daemon (%1) is running.
 These settings won&apos;t have any effect on it!</source>
-        <translation>&lt;b&gt;Ескерту:&lt;/b&gt; Бөгде хабарламалар іске қызметі (%1) қосылып тұр.
+        <translation>&lt;b&gt;Ескерту:&lt;/b&gt; Үшінші тараптың хабарландыру қызметі (%1) іске қосылған.
 Бұл баптаулар оған әсер етпейді!</translation>
     </message>
     <message>
@@ -167,14 +167,14 @@ These settings won&apos;t have any effect on it!</source>
     <message>
         <location filename="../basicsettings.cpp" line="158"/>
         <source>Notification demo </source>
-        <translation>Хабарландыру демосы </translation>
+        <translation>Сынақ хабарландыруы </translation>
     </message>
     <message>
         <location filename="../basicsettings.cpp" line="159"/>
         <source>This is a test notification.
  All notifications will now appear here on LXQt.</source>
         <translation>Бұл сынақ хабарландыруы.
- Барлық хабарландырулар енді LXQt-да осында көрсетіледі.</translation>
+ LXQt ортасындағы барлық хабарландыру енді осында көрсетіледі.</translation>
     </message>
 </context>
 <context>

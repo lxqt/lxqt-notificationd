@@ -24,7 +24,7 @@
     <message>
         <location filename="../notifyd.cpp" line="288"/>
         <source>Do Not Disturb</source>
-        <translation>Мазамды алмаңыз</translation>
+        <translation>Мазаламау</translation>
     </message>
     <message>
         <location filename="../notifyd.cpp" line="296"/>
